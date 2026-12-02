@@ -1,0 +1,9 @@
+{
+  "appId": "com.vanatoarea.regala3d",
+  "appName": "Vanatoarea Regala 3D",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#090d16",
+    "allowMixedContent": true
+  }
+}

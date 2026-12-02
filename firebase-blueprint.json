@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "UserCloudSave": {
+      "title": "UserCloudSave",
+      "description": "Private player progression save document owned strictly by the authenticated player.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the save owner"
+        },
+        "gold": {
+          "type": "number",
+          "description": "Player gold balance"
+        },
+        "gems": {
+          "type": "number",
+          "description": "Player gem balance"
+        },
+        "trophies": {
+          "type": "number",
+          "description": "Total arena trophies"
+        },
+        "accountLevel": {
+          "type": "number",
+          "description": "Account progression level (1-30)"
+        },
+        "accountXp": {
+          "type": "number",
+          "description": "Current XP toward next account level"
+        },
+        "matchesPlayed": {
+          "type": "number",
+          "description": "Total matches completed"
+        },
+        "wins": {
+          "type": "number",
+          "description": "Total first-place victories"
+        },
+        "bestDungeonFloor": {
+          "type": "number",
+          "description": "Highest cleared dungeon floor (0-5)"
+        },
+        "selectedHeroId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "selectedModeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "selectedArenaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "selectedPetId": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Equipped pet ID or empty string when none"
+        },
+        "ownedAuraIds": {
+          "type": "array",
+          "description": "Owned 3D aura IDs (bounded <= 32)"
+        },
+        "earnedStarterPerkIds": {
+          "type": "array",
+          "description": "Owned starter perk IDs (bounded <= 32)"
+        },
+        "equippedStarterPerkIds": {
+          "type": "array",
+          "description": "Equipped starter perk IDs (bounded <= 8)"
+        },
+        "claimedTrophyMilestones": {
+          "type": "array",
+          "description": "Claimed Trophy Road milestone IDs (bounded <= 32)"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "object",
+          "description": "Player graphics, audio, music, and haptics settings map"
+        },
+        "heroes": {
+          "type": "object",
+          "description": "Map of hero progress keyed by heroId (level, unlocked, awakened, skins, aura)"
+        },
+        "pets": {
+          "type": "object",
+          "description": "Map of pet progress keyed by petId"
+        },
+        "gear": {
+          "type": "object",
+          "description": "Map of 4 equipment gear slots and socketed stone IDs"
+        },
+        "stones": {
+          "type": "object",
+          "description": "Map of owned power stones (level and shard count)"
+        },
+        "quests": {
+          "type": "object",
+          "description": "Map of daily/recurring quest progress and tiers"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "gold",
+        "gems",
+        "trophies",
+        "accountLevel",
+        "accountXp",
+        "matchesPlayed",
+        "wins",
+        "bestDungeonFloor",
+        "selectedHeroId",
+        "selectedModeId",
+        "selectedArenaId",
+        "selectedPetId",
+        "ownedAuraIds",
+        "earnedStarterPerkIds",
+        "equippedStarterPerkIds",
+        "claimedTrophyMilestones",
+        "muted",
+        "settings",
+        "heroes",
+        "pets",
+        "gear",
+        "stones",
+        "quests",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardProfile": {
+      "title": "LeaderboardProfile",
+      "description": "Public non-PII trophy leaderboard card for global hunter rankings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Explicit opt-in flag for public leaderboard queries"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "trophies": {
+          "type": "number"
+        },
+        "accountLevel": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "bestDungeonFloor": {
+          "type": "number"
+        },
+        "favoriteHeroId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "awakenedCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "isPublic",
+        "displayName",
+        "trophies",
+        "accountLevel",
+        "wins",
+        "bestDungeonFloor",
+        "favoriteHeroId",
+        "awakenedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserCloudSave"
+      },
+      "description": "Owner-only private cloud save data for each authenticated hunter."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardProfile"
+      },
+      "description": "Public non-PII hunter leaderboard entries ordered by trophies."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Vânătoarea Regală 3D",
+  "description": "Joc 3D battle royale rapid cu eroi unici, progresie de abilități în timpul meciului, upgrade-uri permanente și magazin de personalizare vizuală.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
